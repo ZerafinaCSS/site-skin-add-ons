@@ -13,7 +13,7 @@
   - Instructions: https://ao3.org/works/76032096/chapters/198940896
   - Repository:   https://github.com/ZerafinaCSS/Site-Skin-Add-Ons
   - License:      MIT
-  - Updated:      2026-Mar-14 19:06 UTC
+  - Updated:      2026-Nov-28 12:50 UTC
 
   ==========================================================";
 }
@@ -52,7 +52,7 @@ COLORS
 
   --wip:     #B0021F;   /* Incomplete/Unfulfilled */
   --fin:     #78A700;   /* Complete/Filled */
-  
+
 }
 
 /*============================================================
@@ -64,13 +64,13 @@ SETUP FOR LABELS
   margin-left: 0;
 }
 
-/* reset settings for the blurb icons and format the text */
+/* reset blurb icon settings + format label text */
 .blurb ul.required-tags,
 .blurb ul.required-tags li,
-.blurb ul.required-tags li a,
-.blurb ul.required-tags li span,
 .blurb ul.required-tags li + li + li,
-.blurb ul.required-tags li + li + li + li {
+.blurb ul.required-tags li + li + li + li,
+.blurb ul.required-tags li a,
+.blurb ul.required-tags li span {
   display: block;
   position: unset;
   width: unset;
@@ -81,7 +81,6 @@ SETUP FOR LABELS
   background: unset;
   font-size: 1em; /* change font size here */
   font-weight: initial;
-  text-transform: capitalize;
   line-height: 1;
   color: var(--text);
 }
@@ -95,9 +94,8 @@ SETUP FOR LABELS
   margin-bottom: 0; /* space below label container */
 }
 
-/* setup for new labels */
-.blurb ul.required-tags > li > a > span.warnings,
-.blurb ul.required-tags > li > a > span:not(:is(.warning-yes, .warning-choosenotto))::before {
+/* setup for individual labels */
+.blurb ul.required-tags li a::before {
   display: block;
   margin-block: 0.15em; /* space above/below individual labels */
   padding-block: 0.25em; /* top/bottom inner space */
@@ -106,14 +104,13 @@ SETUP FOR LABELS
 }
 
 /* hide old label text */
-.blurb ul.required-tags > li > a > span:not(.warnings) > span.text {
+.blurb ul.required-tags li a span {
   display: none;
 }
 
-/* hide some of the old warning labels and label texts (except on promts and external works) */
-/* no label for "No Archive Warnings Apply", because it is already included in the tags */
-.index:not(.prompt) .blurb ul.required-tags > li:has(.warnings):not(:has(.warning-yes, .warning-choosenotto)),
-.index:not(.prompt) .blurb ul.required-tags > li > a > :is(.warning-yes, .warning-choosenotto) > span.text {
+/* hide "No Archive Warnings Apply" label */
+/* I think it's redundant, but you can delete this part of the code to make it appear again */
+.required-tags li:has(span.warning-no) {
   display: none;
 }
 
@@ -123,59 +120,58 @@ LABELS
 
 /*>========== Content warnings ==========<*/
 
-/* Creator chose not to warn - color */
-.required-tags .warning-choosenotto {
-  background: var(--cntw) !important;
-}
-
-/* Creator chose not to warn - blurb label text */
-.index:not(.prompt) .required-tags .warning-choosenotto::before {
+/* Creator chose not to warn */
+.required-tags a:has(.warning-choosenotto)::before {
   content: "CNTW";
+  background: var(--cntw);
 }
 
-/* Warnings apply - color */
-.required-tags .warning-yes {
-  background: var(--warn) !important;
-}
-
-/* Warnings apply - blurb label text */
-.index:not(.prompt) .required-tags .warning-yes::before {
-   content: "Warnings";
+/* Archive warnings apply */
+.required-tags a:has(.warning-yes)::before {
+  content: "Warnings";
+  background: var(--warn);
 }
 
 /* No Archive warnings apply */
-.required-tags .warning-no {
-  background: var(--none) !important;
+.required-tags a:has(.warning-no)::before {
+  content: "NAWA";
+  background: var(--none);
+}
+
+/* Archive warnings label for external works */
+.required-tags:has(.external-work) a:has(.warning-choosenotto)::before {
+  content: "Warnings May Apply";
+  background: var(--cntw);
 }
 
 /* External work */
-.required-tags .external-work::before {
+.required-tags a:has(.external-work)::before {
   content: "External Work";
-  background: var(--ext) !important;
+  background: var(--ext);
 }
 
 /*>========== Completion status ==========<*/
 
 /* Incomplete works */
-.required-tags .complete-no[Title*="in Progress" i]::before {
+.required-tags a:has(.complete-no[title*="in Progress" i])::before {
   content: "WIP";
   background: var(--wip);
 }
 
 /* Unfulfilled promts */
-.required-tags .complete-no[Title*="Unfulfilled" i]::before {
+.required-tags a:has(.complete-no[title*="Unfulfilled" i])::before {
   content: "Unfulfilled";
   background: var(--wip);
 }
 
 /* Complete works */
-.required-tags .complete-yes[Title*="Complete" i]::before {
+.required-tags a:has(.complete-yes[title*="Complete" i])::before {
   content: "Complete";
   background: var(--fin);
 }
 
 /* Fulfilled promts */
-.required-tags .complete-yes[Title*="Filled" i]::before {
+.required-tags a:has(.complete-yes[title*="Filled" i])::before {
   content: "Fulfilled";
   background: var(--fin);
 }
@@ -183,43 +179,43 @@ LABELS
 /*>========== One relationship/pairing/orientation category ==========<*/
 
 /* F/F */
-.required-tags .category-femslash::before {
+.required-tags a:has(.category-femslash)::before {
   content: "F/F";
   background: var(--ff);
 }
 
 /* F/M */
-.required-tags .category-het::before {
+.required-tags a:has(.category-het)::before {
   content: "F/M";
   background: var(--fm);
 }
 
 /* Gen */
-.required-tags .category-gen::before {
+.required-tags a:has(.category-gen)::before {
   content: "Gen";
   background: var(--gen);
 }
 
 /* M/M */
-.required-tags .category-slash::before {
+.required-tags a:has(.category-slash)::before {
   content: "M/M";
   background: var(--mm);
 }
 
 /* Multi */
-.required-tags .category-multi::before {
+.required-tags a:has(.category-multi)::before {
   content: "Multi";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--mm), var(--gen));
 }
 
 /* Other relationships */
-.required-tags .category-other::before {
+.required-tags a:has(.category-other)::before {
   content: "Other";
   background: var(--other);
 }
 
 /* Not put in any relationship category */
-.required-tags .category-none::before {
+.required-tags a:has(.category-none)::before {
   content: "No Category";
   background: var(--none);
 }
@@ -227,157 +223,157 @@ LABELS
 /*>========== Multiple relationship/pairing/orientation categories ==========<*/
 
 /* F/F, F/M */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i])::before {
   content: "F/F, F/M";
   background: linear-gradient(to right, var(--ff), var(--fm));
 }
 
 /* F/F, Gen */
-.required-tags .category[Title*="F/F" i][Title*="Gen" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="Gen" i])::before {
   content: "F/F, Gen";
   background: linear-gradient(to right, var(--ff), var(--gen));
 }
 
 /* F/F, M/M */
-.required-tags .category[Title*="F/F" i][Title*="M/M" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="M/M" i])::before {
   content: "F/F, M/M";
   background: linear-gradient(to right, var(--ff), var(--mm));
 }
 
 /* F/F, Other */
-.required-tags .category[Title*="F/F" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="Other" i])::before {
   content: "F/F, Other";
   background: linear-gradient(to right, var(--ff), var(--other));
 }
 
 /* F/M, Gen */
-.required-tags .category[Title*="F/M" i][Title*="Gen" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="Gen" i])::before {
   content: "F/M, Gen";
   background: linear-gradient(to right, var(--fm), var(--gen));
 }
 
 /* F/M, M/M */
-.required-tags .category[Title*="F/M" i][Title*="M/M" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="M/M" i])::before {
   content: "F/M, M/M";
   background: linear-gradient(to right, var(--fm), var(--mm));
 }
 
 /* F/M, Other */
-.required-tags .category[Title*="F/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="Other" i])::before {
   content: "F/M, Other";
   background: linear-gradient(to right, var(--fm), var(--other));
 }
 
 /* M/M, Gen */
-.required-tags .category[Title*="M/M" i][Title*="Gen" i]::before {
+.required-tags a:has(.category[title*="M/M" i][title*="Gen" i])::before {
   content: "M/M, Gen";
   background: linear-gradient(to right, var(--mm), var(--gen));
 }
 
 /* Gen, Other */
-.required-tags .category[Title*="Gen" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="Gen" i][title*="Other" i])::before {
   content: "Gen, Other";
   background: linear-gradient(to right, var(--gen), var(--other));
 }
 
 /* M/M, Other */
-.required-tags .category[Title*="M/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="M/M" i][title*="Other" i])::before {
   content: "M/M, Other";
   background: linear-gradient(to right, var(--mm), var(--other));
 }
 
 /* F/F, F/M, Gen */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="Gen" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="Gen" i])::before {
   content: "F/F, F/M, Gen";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--gen));
 }
 
 /* F/F, F/M, M/M */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="M/M" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="M/M" i])::before {
   content: "F/F, F/M, M/M";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--mm));
 }
 
 /* F/F, F/M, Other */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="Other" i])::before {
   content: "F/F, F/M, Other";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--other));
 }
 
 /* F/F, M/M, Gen */
-.required-tags .category[Title*="F/F" i][Title*="M/M" i][Title*="Gen" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="M/M" i][title*="Gen" i])::before {
   content: "F/F, M/M, Gen";
   background: linear-gradient(to right, var(--ff), var(--mm), var(--gen));
 }
 
 /* F/F, Gen, Other */
-.required-tags .category[Title*="F/F" i][Title*="Gen" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="Gen" i][title*="Other" i])::before {
   content: "F/F, Gen, Other";
   background: linear-gradient(to right, var(--ff), var(--gen), var(--other));
 }
 
 /* F/M, M/M, Gen */
-.required-tags .category[Title*="F/M" i][Title*="M/M" i][Title*="Gen" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="M/M" i][title*="Gen" i])::before {
   content: "F/M, M/M, Gen";
   background: linear-gradient(to right, var(--fm), var(--mm), var(--gen));
 }
 
 /* F/M, Gen, Other */
-.required-tags .category[Title*="F/M" i][Title*="Gen" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="Gen" i][title*="Other" i])::before {
   content: "F/M, Gen, Other";
   background: linear-gradient(to right, var(--fm), var(--gen), var(--other));
 }
 
 /* F/F, M/M, Other */
-.required-tags .category[Title*="F/F" i][Title*="M/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="M/M" i][title*="Other" i])::before {
   content: "F/F, M/M, Other";
   background: linear-gradient(to right, var(--ff), var(--mm), var(--other));
 }
 
 /* F/M, M/M, Other */
-.required-tags .category[Title*="F/M" i][Title*="M/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="M/M" i][title*="Other" i])::before {
   content: "F/M, M/M, Other";
   background: linear-gradient(to right, var(--fm), var(--mm), var(--other));
 }
 
 /* M/M, Gen, Other */
-.required-tags .category[Title*="Gen" i][Title*="M/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="Gen" i][title*="M/M" i][title*="Other" i])::before {
   content: "M/M, Gen, Other";
   background: linear-gradient(to right, var(--mm), var(--gen), var(--other));
 }
 
 /* F/F, F/M, M/M, Gen */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="Gen" i][Title*="M/M" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="Gen" i][title*="M/M" i])::before {
   content: "F/F, F/M, M/M, Gen";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--mm), var(--gen));
 }
 
 /* F/F, F/M, Gen, Other */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="Gen" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="Gen" i][title*="Other" i])::before {
   content: "F/F, F/M, Gen, Other";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--gen), var(--other));
 }
 
 /* F/F, F/M, M/M, Other */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="M/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="M/M" i][title*="Other" i])::before {
   content: "F/F, F/M, M/M, Other";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--mm), var(--other));
 }
 
 /* F/F, M/M, Gen, Other */
-.required-tags .category[Title*="F/F" i][Title*="M/M" i][Title*="Gen" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="M/M" i][title*="Gen" i][title*="Other" i])::before {
   content: "F/F, M/M, Gen, Other";
   background: linear-gradient(to right, var(--ff), var(--mm), var(--gen), var(--other));
 }
 
 /* F/M, M/M, Gen, Other */
-.required-tags .category[Title*="F/M" i][Title*="M/M" i][Title*="Gen" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/M" i][title*="M/M" i][title*="Gen" i][title*="Other" i])::before {
   content: "F/M, M/M, Gen, Other";
   background: linear-gradient(to right, var(--fm), var(--mm), var(--gen), var(--other));
 }
 
 /* F/F, F/M, M/M, Gen, Other */
-.required-tags .category[Title*="F/F" i][Title*="F/M" i][Title*="Gen" i][Title*="M/M" i][Title*="Other" i]::before {
+.required-tags a:has(.category[title*="F/F" i][title*="F/M" i][title*="Gen" i][title*="M/M" i][title*="Other" i])::before {
   content: "F/F, F/M, M/M, Gen, Other";
   background: linear-gradient(to right, var(--ff), var(--fm), var(--mm), var(--gen), var(--other));
 }
@@ -385,31 +381,31 @@ LABELS
 /*>========== Rating ==========<*/
 
 /* General Audiences */
-.required-tags .rating-general-audience::before {
+.required-tags a:has(.rating-general-audience)::before {
   content: "Gen";
   background: var(--g);
 }
 
 /* Teen And Up Audiences */
-.required-tags .rating-teen::before {
+.required-tags a:has(.rating-teen)::before {
   content: "Teen";
   background: var(--t);
 }
 
 /* Mature */
-.required-tags .rating-mature::before {
+.required-tags a:has(.rating-mature)::before {
   content: "Mature";
   background: var(--m);
 }
 
 /* Explicit */
-.required-tags .rating-explicit::before {
+.required-tags a:has(.rating-explicit)::before {
   content: "Explicit";
   background: var(--e);
 }
 
 /* Not rated */
-.required-tags .rating-notrated::before {
+.required-tags a:has(.rating-notrated)::before {
   content: "Not Rated";
   background: var(--none);
 }
@@ -417,157 +413,157 @@ LABELS
 /*>========== Multiple ratings (for series) ==========<*/
 
 /* Gen, Teen */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i])::before {
   content: "Gen, Teen";
   background: linear-gradient(to right, var(--g), var(--t));
 }
 
 /* Gen, Mature */
-.required-tags .rating[Title*="Gen" i][Title*="Mature" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Mature" i])::before {
   content: "Gen, Mature";
   background: linear-gradient(to right, var(--g), var(--m));
 }
 
 /* Gen, Explicit */
-.required-tags .rating[Title*="Gen" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Explicit" i])::before {
   content: "Gen, Explicit";
   background: linear-gradient(to right, var(--g), var(--e));
 }
 
 /* Gen, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Not Rated" i])::before {
   content: "Gen, Not Rated";
   background: linear-gradient(to right, var(--g), var(--none));
 }
 
 /* Teen, Mature */
-.required-tags .rating[Title*="Teen" i][Title*="Mature" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Mature" i])::before {
   content: "Teen, Mature";
   background: linear-gradient(to right, var(--t), var(--m));
 }
 
 /* Teen, Explicit */
-.required-tags .rating[Title*="Teen" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Explicit" i])::before {
   content: "Teen, Explicit";
   background: linear-gradient(to right, var(--t), var(--e));
 }
 
 /* Teen, Not Rated */
-.required-tags .rating[Title*="Teen" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Not Rated" i])::before {
   content: "Teen, Not Rated";
   background: linear-gradient(to right, var(--t), var(--none));
 }
 
 /* Mature, Explicit */
-.required-tags .rating[Title*="Mature" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Mature" i][title*="Explicit" i])::before {
   content: "Mature, Explicit";
   background: linear-gradient(to right, var(--m), var(--e));
 }
 
 /* Mature, Not Rated */
-.required-tags .rating[Title*="Mature" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Mature" i][title*="Not Rated" i])::before {
   content: "Mature, Not Rated";
   background: linear-gradient(to right, var(--m), var(--none));
 }
 
 /* Explicit, Not Rated */
-.required-tags .rating[Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Explicit, Not Rated";
   background: linear-gradient(to right, var(--e), var(--none));
 }
 
 /* Gen, Teen, Mature */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Mature" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Mature" i])::before {
   content: "Gen, Teen, Mature";
   background: linear-gradient(to right, var(--g), var(--t), var(--m));
 }
 
 /* Gen, Teen, Explicit */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Explicit" i])::before {
   content: "Gen, Teen, Explicit";
   background: linear-gradient(to right, var(--g), var(--t), var(--e));
 }
 
 /* Gen, Teen, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Not Rated" i])::before {
   content: "Gen, Teen, Not Rated";
   background: linear-gradient(to right, var(--g), var(--t), var(--none));
 }
 
 /* Gen, Mature, Explicit */
-.required-tags .rating[Title*="Gen" i][Title*="Mature" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Mature" i][title*="Explicit" i])::before {
   content: "Gen, Mature, Explicit";
   background: linear-gradient(to right, var(--g), var(--m), var(--e));
 }
 
 /* Gen, Mature, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Mature" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Mature" i][title*="Not Rated" i])::before {
   content: "Gen, Mature, Not Rated";
   background: linear-gradient(to right, var(--g), var(--m), var(--none));
 }
 
 /* Teen, Mature, Explicit */
-.required-tags .rating[Title*="Teen" i][Title*="Mature" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Mature" i][title*="Explicit" i])::before {
   content: "Teen, Mature, Explicit";
   background: linear-gradient(to right, var(--t), var(--m), var(--e));
 }
 
 /* Teen, Mature, Not Rated */
-.required-tags .rating[Title*="Teen" i][Title*="Mature" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Mature" i][title*="Not Rated" i])::before {
   content: "Teen, Mature, Not Rated";
   background: linear-gradient(to right, var(--t), var(--m), var(--none));
 }
 
 /* Gen, Explicit, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Gen, Explicit, Not Rated";
   background: linear-gradient(to right, var(--g), var(--e), var(--none));
 }
 
 /* Teen, Explicit, Not Rated */
-.required-tags .rating[Title*="Teen" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Teen, Explicit, Not Rated";
   background: linear-gradient(to right, var(--t), var(--e), var(--none));
 }
 
 /* Mature, Explicit, Not Rated */
-.required-tags .rating[Title*="Mature" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Mature" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Mature, Explicit, Not Rated";
   background: linear-gradient(to right, var(--m), var(--e), var(--none));
 }
 
 /* Gen, Teen, Mature, Explicit */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Mature" i][Title*="Explicit" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Mature" i][title*="Explicit" i])::before {
   content: "Gen, Teen, Mature, Explicit";
   background: linear-gradient(to right, var(--g), var(--t), var(--m), var(--e));
 }
 
 /* Gen, Teen, Mature, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Mature" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Mature" i][title*="Not Rated" i])::before {
   content: "Gen, Teen, Mature, Not Rated";
   background: linear-gradient(to right, var(--g), var(--t), var(--m), var(--none));
 }
 
 /* Gen, Teen, Explicit, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Gen, Teen, Explicit, Not Rated";
   background: linear-gradient(to right, var(--g), var(--t), var(--e), var(--none));
 }
 
 /* Gen, Mature, Explicit, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Mature" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Mature" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Gen, Mature, Explicit, Not Rated";
   background: linear-gradient(to right, var(--g), var(--m), var(--e), var(--none));
 }
 
 /* Teen, Mature, Explicit, Not Rated */
-.required-tags .rating[Title*="Teen" i][Title*="Mature" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Teen" i][title*="Mature" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Teen, Mature, Explicit, Not Rated";
   background: linear-gradient(to right, var(--t), var(--m), var(--e), var(--none));
 }
 
 /* Gen, Teen, Mature, Explicit, Not Rated */
-.required-tags .rating[Title*="Gen" i][Title*="Teen" i][Title*="Mature" i][Title*="Explicit" i][Title*="Not Rated" i]::before {
+.required-tags a:has(.rating[title*="Gen" i][title*="Teen" i][title*="Mature" i][title*="Explicit" i][title*="Not Rated" i])::before {
   content: "Gen, Teen, Mature, Explicit, Not Rated";
   background: linear-gradient(to right, var(--g), var(--t), var(--m), var(--e), var(--none));
 }
