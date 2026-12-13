@@ -55,6 +55,32 @@ li:has(a[href$="/readings/confirm_clear"]) {
   display: none;
 }
 
+/*===== hide "Delete from History" button on "History" pages, but show it when you hover/tap on a "dropdown" button =====*/
+/* you need to copy and paste the following three sections for it to work */
+
+  /* "dropdown" button that shows the "Delete from History" button */
+  /* this is not a real dropdown button, but a pseudo-element */
+  .readings-index .user.module.group > ul.actions::before {
+    display: block;
+    padding: 0.25em 0.75em;
+    border-radius: 0.25em;
+    background: red; /* change button background color here*/
+    color: white; /* change button text color here*/
+    transition: all 0.25s ease-out;
+    content: "Show Delete From History Button"; /* put any text/emoji/symbol you want between the quotation marks */
+  }
+
+  /* appearance of "dropdown" button when hovered/tapped */
+  .readings-index .user.module.group > ul.actions:is(:hover, :focus)::before {
+    margin-bottom: 1em;
+    background: green; /* change button background color here */
+  }
+
+  /* hide "Delete from History" button when "dropdown" button is not hovered/tapped */
+  .readings-index .user.module.group > ul.actions:not(:is(:hover, :focus)) > li {
+    display: none;
+  }
+
 /*===== hide "RSS Feed" button =====*/
 li:has(a.rss) {
   display: none;
